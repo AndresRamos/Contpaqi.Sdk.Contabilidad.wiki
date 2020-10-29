@@ -2,6 +2,15 @@ Para buscar y listar las empresas dadas de alta en CONTPAQi Contabilidad utiliza
 
 # Buscar Todas Las Empresas
 
+## Flujo De Trabajo
+1. Posicionarse en el primer registro del catalogo de empresas utilizando la función `buscaPrimero()`
+1. Si el valor retornado es `1` si existe un registro. Mapear las propiedades en una clase y agregarlo a un listado
+1. Iterar sobre el resto del catalogo utilizando la función `buscaSiguiente`
+1. Si el valor retornado es `1` si existe un registro. Mapear las propiedades en una clase y agregarlo a un listado
+1. Seguir iterando hasta que el valor retornado sea `0`
+
+## Ejemplos
+El siguiente ejemplo tomado del repositorio [EmpresasRepository](https://github.com/AndresRamos/Contpaqi.Sdk.Contabilidad/blob/main/Examples/Contpaqi.Sdk.Contabilidad.Examples/Core.Application/Empresas/Servicios/EmpresasRepository.cs)
 ```csharp
 public IEnumerable<EmpresaDto> BuscarTodasLasEmpresas()
 {
@@ -25,6 +34,13 @@ public IEnumerable<EmpresaDto> BuscarTodasLasEmpresas()
 ```
 
 # Buscar Empresa Por Id
+
+## Flujo De Trabajo
+1. Buscar la empresa utilizando la funcion `buscaPorId(int id)`
+1. Si el valor retornado es `1` si existe un registro. Mapear las propiedades en una clase
+
+## Ejemplos
+El siguiente ejemplo tomado del repositorio [EmpresasRepository](https://github.com/AndresRamos/Contpaqi.Sdk.Contabilidad/blob/main/Examples/Contpaqi.Sdk.Contabilidad.Examples/Core.Application/Empresas/Servicios/EmpresasRepository.cs)
 
 ```csharp
 public EmpresaDto BuscarEmpresaPorId(int id)
